@@ -22,6 +22,11 @@ const SERVERS = [
     movie: (_movieKey: string, tmdbId: string) => `https://vidfast.vc/movie/${tmdbId}`,
     tv: (tmdbId: string, s: number, e: number) => `https://vidfast.vc/tv/${tmdbId}/${s}/${e}`,
   },
+  {
+    name: "Server 4",
+    movie: (_movieKey: string, tmdbId: string) => `https://vidcore.org/embed/movie/${tmdbId}`,
+    tv: (tmdbId: string, s: number, e: number) => `https://vidcore.org/embed/tv/${tmdbId}/${s}/${e}`,
+  },
 ];
 
 export function WatchPage({

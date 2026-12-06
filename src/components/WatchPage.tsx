@@ -17,6 +17,11 @@ const SERVERS = [
     movie: (imdbId, tmdbId) => `https://vidsrcme.ru/embed/movie/${imdbId || tmdbId}`,
     tv: (tmdbId, s, e) => `https://vidsrcme.ru/embed/tv/${tmdbId}/${s}/${e}`,
   },
+  {
+    name: "Server 3",
+    movie: (_movieKey: string, tmdbId: string) => `https://vidlink.pro/movie/${tmdbId}`,
+    tv: (tmdbId: string, s: number, e: number) => `https://vidlink.pro/tv/${tmdbId}/${s}/${e}`,
+  },
 ];
 
 export function WatchPage({
@@ -69,7 +74,7 @@ export function WatchPage({
 
   const title = data.title || data.name || "";
   const movieKey = data.external_ids?.imdb_id || id;
-  const src = isTv ? SERVERS[serverIdx]!.tv(id, s, e) : SERVERS[serverIdx]!.movie(String(movieKey));
+  const src = isTv ? SERVERS[serverIdx]!.tv(id, s, e) : SERVERS[serverIdx]!.movie(String(movieKey), id);
 
   const epMeta = (seasonData?.episodes || []).find((x: any) => x.episode_number === e) || null;
   const sNums: number[] = (data.seasons || [])

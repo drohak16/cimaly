@@ -22,16 +22,6 @@ const SERVERS = [
     movie: (_movieKey: string, tmdbId: string) => `https://vidfast.vc/movie/${tmdbId}`,
     tv: (tmdbId: string, s: number, e: number) => `https://vidfast.vc/tv/${tmdbId}/${s}/${e}`,
   },
-  {
-    name: "Server 4",
-    movie: (_movieKey: string, tmdbId: string) => `https://vidcore.org/embed/movie/${tmdbId}`,
-    tv: (tmdbId: string, s: number, e: number) => `https://vidcore.org/embed/tv/${tmdbId}/${s}/${e}`,
-  },
-  {
-    name: "Server 5",
-    movie: (_movieKey: string, tmdbId: string) => `https://www.vidking.net/embed/movie/${tmdbId}?color=e50914&autoPlay=false`,
-    tv: (tmdbId: string, s: number, e: number) => `https://www.vidking.net/embed/tv/${tmdbId}/${s}/${e}?color=e50914&autoPlay=true&nextEpisode=true&episodeSelector=true`,
-  },
 ];
 
 export function WatchPage({

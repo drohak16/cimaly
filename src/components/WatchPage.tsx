@@ -19,8 +19,8 @@ const SERVERS = [
   },
   {
     name: "Server 3",
-    movie: (imdbId, tmdbId) => `https://vidsrcme.ru/embed/movie/${imdbId || tmdbId}`,
-    tv: (tmdbId, s, e) => `https://vidsrcme.ru/embed/tv/${tmdbId}/${s}/${e}`,
+    movie: (_movieKey: string, tmdbId: string) => `https://vidfast.vc/movie/${tmdbId}`,
+    tv: (tmdbId: string, s: number, e: number) => `https://vidfast.vc/tv/${tmdbId}/${s}/${e}`,
   },
 ];
 

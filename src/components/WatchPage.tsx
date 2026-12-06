@@ -9,18 +9,18 @@ import { recordWatch } from "@/lib/storage";
 const SERVERS = [
   {
     name: "Server 1",
+    movie: (_movieKey: string, tmdbId: string) => `https://vidlink.pro/movie/${tmdbId}`,
+    tv: (tmdbId: string, s: number, e: number) => `https://vidlink.pro/tv/${tmdbId}/${s}/${e}`,
+  },
+  {
+    name: "Server 2",
     movie: (id: string) => `https://vaplayer.ru/embed/movie/${id}`,
     tv: (id: string, s: number, e: number) => `https://vaplayer.ru/embed/tv/${id}/${s}/${e}`,
   },
   {
-    name: 'Server 2',
+    name: "Server 3",
     movie: (imdbId, tmdbId) => `https://vidsrcme.ru/embed/movie/${imdbId || tmdbId}`,
     tv: (tmdbId, s, e) => `https://vidsrcme.ru/embed/tv/${tmdbId}/${s}/${e}`,
-  },
-  {
-    name: "Server 3",
-    movie: (_movieKey: string, tmdbId: string) => `https://vidlink.pro/movie/${tmdbId}`,
-    tv: (tmdbId: string, s: number, e: number) => `https://vidlink.pro/tv/${tmdbId}/${s}/${e}`,
   },
 ];
 
